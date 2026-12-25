@@ -1,13 +1,17 @@
 import os
 
-LINE = "You packed three chargers, wore the same hoodie for four days, and somehow I'm the one who came home heavier."
+LINE = (
+    "Three chargers, one hoodie, a snow globe you called 'small' "
+    "\u2014 you sat on me to zip it, then left me by the door a week."
+)
+
 
 def main():
-    out = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, 'entry.txt'), 'w', encoding='utf-8') as f:
-        f.write(LINE)
-    print(LINE)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()
