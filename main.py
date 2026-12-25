@@ -1,16 +1,18 @@
-import os
+"""Three Chargers, One Hoodie: one line from a suitcase after the trip."""
 
 LINE = (
-    "Three chargers, one hoodie, a snow globe you called 'small' "
-    "\u2014 you sat on me to zip it, then left me by the door a week."
+    "Three chargers, one hoodie, and souvenirs for people you barely like "
+    "\u2014 I carried it all, and still got left by the door for a week."
 )
 
 
-def main():
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+def main() -> None:
+    try:
+        with open("/output/entry.txt", "w", encoding="utf-8") as f:
+            f.write(LINE)
+    except OSError:
+        with open("entry.txt", "w", encoding="utf-8") as f:
+            f.write(LINE)
 
 
 if __name__ == "__main__":
